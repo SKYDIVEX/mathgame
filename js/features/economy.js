@@ -514,7 +514,16 @@ function claimDailyReward(taskId) {
   }
 
   spawnConfetti(20);
-  showToast('🎁 ' + (task.reward ? '+' + (task.reward.coins||0) + '💰' : '+' + task.bonus + 'p') + ' kazandın!', '#ffd700');
+  var rewardMsg = task.reward
+    ? ('+' + (task.reward.coins || 0) + ' 💰' + (task.reward.diamonds ? ' +' + task.reward.diamonds + ' 💎' : ''))
+    : ('+' + (task.bonus || 0) + 'p');
+  showToast('🎁 ' + rewardMsg + ' kazandın!', '#ffd700');
+
+  if (tasks.every(function(t) { return t.completed && t.rewardGiven; })) {
+    setTimeout(function() {
+      showToast('🌟 Tüm günlük görevler tamamlandı!', '#ffd700');
+    }, 800);
+  }
 
   var list = document.getElementById('dailyTasksList');
   if (list) renderTaskList(tasks, list, 'daily');

@@ -13,6 +13,8 @@ if(startGameBtn) startGameBtn.addEventListener('click', async ()=>{
   document.getElementById('modeBadge').style.display = 'none';
   document.getElementById('mathInputRow').style.display = 'flex';
   document.getElementById('absurdChoices').style.display = 'none';
+  var _rmw = document.getElementById('rewardMathWrap'); if (_rmw) _rmw.style.display = '';
+  var _raw = document.getElementById('rewardAbsurdWrap'); if (_raw) _raw.style.display = 'none';
   showScreen('game');
   loadGameUI();
   nextQuestion(true);
@@ -30,7 +32,8 @@ if(startAbsurdBtn) startAbsurdBtn.addEventListener('click', async ()=>{
   document.getElementById('modeBadge').style.display = 'block';
   document.getElementById('mathInputRow').style.display = 'none';
   document.getElementById('absurdChoices').style.display = 'block';
-  document.getElementById('rewardUI').parentElement.innerHTML = '<span style="font-size:12px;color:#a855f7">Puan yok, sadece eğlence 🎉</span>';
+  var _rmw = document.getElementById('rewardMathWrap'); if (_rmw) _rmw.style.display = 'none';
+  var _raw = document.getElementById('rewardAbsurdWrap'); if (_raw) _raw.style.display = '';
   showScreen('game');
   loadGameUI();
   showAbsurdLoading();
@@ -77,8 +80,8 @@ if(btnColorInput) btnColorInput.addEventListener('input', e=>{
 if(bgColorInput) bgColorInput.addEventListener('input', e=>{
   state.bgColor=e.target.value; document.documentElement.style.setProperty('--bg-mid',state.bgColor); saveState(); clickSound();
 });
-bgImageBtn.addEventListener('click', ()=> bgImageInput.click());
-bgImageInput.addEventListener('change', (ev)=>{
+if (bgImageBtn) bgImageBtn.addEventListener('click', ()=> bgImageInput && bgImageInput.click());
+if (bgImageInput) bgImageInput.addEventListener('change', (ev)=>{
   const f = ev.target.files[0];
   if(!f) return;
   /* Boyut kontrolü — 15MB üstü reddet */
@@ -99,7 +102,7 @@ bgImageInput.addEventListener('change', (ev)=>{
   });
   ev.target.value = ''; /* Aynı dosyayı tekrar seçebilmek için sıfırla */
 });
-clearBgBtn.addEventListener('click', ()=>{
+if (clearBgBtn) clearBgBtn.addEventListener('click', ()=>{
   state.bgImage = null;
   try { saveState(); } catch(e) {}
   clickSound();
@@ -271,11 +274,12 @@ function nextQuestion(reset=false){
       }
     }
   } else if (qType === 'equation' && (op === '+' || op === '-') && Math.random() < 0.5) {
-    /* Basit denklem: 2x + b = result → x = ? */
+    /* Basit denklem: 2x + b = result veya 2x - b = result → x = ? */
     questionTypeUsed = 'equation';
     const coeff = randInt(2, Math.min(10, Math.floor(lvl / 2) + 2));
-    const eqB   = randInt(1, Math.max(1, Math.floor(max * 0.3)));
-    const eqRes = coeff * a + eqB;
+    const maxEqB = op === '-' ? Math.max(1, coeff * a - 1) : Math.max(1, Math.floor(max * 0.3));
+    const eqB   = randInt(1, Math.min(maxEqB, Math.max(1, Math.floor(max * 0.3))));
+    const eqRes = op === '-' ? (coeff * a - eqB) : (coeff * a + eqB);
     correctAnswer = a;
     questionStr = coeff + 'x ' + opDisp + ' ' + eqB + ' = ' + eqRes + ',  x = ?';
   } else {
@@ -336,16 +340,14 @@ function checkAnswer(){
     if (!state.stats.highestLevel) state.stats.highestLevel = 1;
 
     /* ── DOĞRU ── */
-    /* Tolerans: bölme işlemlerinde daha geniş tut */
-    var tolerance = Math.max(0.05, Math.abs(correctAnswer) * 0.01);
-    /* Her ikisini de 2 ondalığa yuvarla */
-    var userRounded    = Math.round(user * 100) / 100;
-    var correctRounded = Math.round(correctAnswer * 100) / 100;
-    /* Ayrıca tam sayıya da yuvarlanmış değerle karşılaştır */
-    var userInt    = Math.round(user);
-    var correctInt = Math.round(correctAnswer);
-    var isCorrect  = (Math.abs(userRounded - correctRounded) < tolerance) ||
-                     (Number.isInteger(correctAnswer) && userInt === correctInt);
+    var isCorrect;
+    if (Number.isInteger(correctAnswer)) {
+      isCorrect = (user === correctAnswer);
+    } else {
+      var userRounded    = Math.round(user * 100) / 100;
+      var correctRounded = Math.round(correctAnswer * 100) / 100;
+      isCorrect = Math.abs(userRounded - correctRounded) < 0.05;
+    }
     if (isCorrect) {
       successSound();
 

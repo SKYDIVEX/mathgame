@@ -144,7 +144,7 @@ if(closeSettingsBtn) closeSettingsBtn.addEventListener('click', tryCloseSettings
 /* Seviye hızı — sadece draft */
 if(levelUpSlider) levelUpSlider.addEventListener('input', ()=>{
   settingsDraft.levelUpEvery = parseInt(levelUpSlider.value);
-  levelUpVal.innerText = levelUpSlider.value;
+  if (levelUpVal) levelUpVal.innerText = levelUpSlider.value;
   markSettingsChanged();
 });
 

@@ -612,7 +612,11 @@ function updateProfileBtn() {
 let profileMenuOpen = false;
 
 function openProfileModal() {
-  if (!authUser) return;
+  if (!authUser) {
+    if (typeof showToast === 'function') showToast('👤 Profil için giriş yapmalısın', '#f59e0b');
+    if (typeof showLoginChoice === 'function') showLoginChoice();
+    return;
+  }
   const modal = document.getElementById('profileModal');
   if (!modal) return;
 

@@ -122,7 +122,6 @@ async function loadChlLb(dk){
 }
 function cR(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
 function startChl(dk){
-  if(!authUser){showToast('Giriş yap!','#ef4444');return;}
   var d=CD[dk];if(!d)return;
   closeChallengeModal();
   _ch.d=dk;_ch.n=0;_ch.ok=0;_ch.st=Date.now();_ch.act=true;

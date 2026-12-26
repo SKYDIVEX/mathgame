@@ -14,24 +14,24 @@
 <link rel="apple-touch-icon" sizes="152x152" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="167x167" href="icon-192.png">
-<script src="js/config.js?v=4.0"></script>
+<script src="js/config.js?v=4.1"></script>
 
-<link rel="stylesheet" href="css/base.css?v=4.0">
-<link rel="stylesheet" href="css/layout.css?v=4.0">
-<link rel="stylesheet" href="css/pages.css?v=4.0">
-<link rel="stylesheet" href="css/components.css?v=4.0">
-<link rel="stylesheet" href="css/modals-auth-profile.css?v=4.0">
-<link rel="stylesheet" href="css/modals-admin.css?v=4.0">
-<link rel="stylesheet" href="css/achievements.css?v=4.0">
-<link rel="stylesheet" href="css/modals-misc.css?v=4.0">
-<link rel="stylesheet" href="css/effects.css?v=4.0">
-<link rel="stylesheet" href="css/v4-additions.css?v=4.0">
+<link rel="stylesheet" href="css/base.css?v=4.1">
+<link rel="stylesheet" href="css/layout.css?v=4.1">
+<link rel="stylesheet" href="css/pages.css?v=4.1">
+<link rel="stylesheet" href="css/components.css?v=4.1">
+<link rel="stylesheet" href="css/modals-auth-profile.css?v=4.1">
+<link rel="stylesheet" href="css/modals-admin.css?v=4.1">
+<link rel="stylesheet" href="css/achievements.css?v=4.1">
+<link rel="stylesheet" href="css/modals-misc.css?v=4.1">
+<link rel="stylesheet" href="css/effects.css?v=4.1">
+<link rel="stylesheet" href="css/v4-additions.css?v=4.1">
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-0315CE76DC"></script>
-<script src="js/analytics.js?v=4.0"></script>
+<script src="js/analytics.js?v=4.1"></script>
 </head>
 <body>
 
@@ -786,7 +786,10 @@
 
     <div style="margin-top:10px;display:flex;gap:8px;align-items:center">
       <button id="pauseBtn" class="btn ghost" data-i18n="pause">Duraklat</button>
-      <div style="margin-left:auto" class="small muted">Ödül: <strong id="rewardUI">10</strong>p</div>
+      <div style="margin-left:auto" class="small muted">
+        <span id="rewardMathWrap">Ödül: <strong id="rewardUI">10</strong>p</span>
+        <span id="rewardAbsurdWrap" style="display:none;font-size:12px;color:#a855f7">Puan yok, sadece eğlence 🎉</span>
+      </div>
     </div>
 
     <hr style="margin-top:12px;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
@@ -1311,37 +1314,37 @@
   </div>
 </div>
 
-<script src="js/core/i18n.js?v=4.0"></script>
-<script src="js/core/state.js?v=4.0"></script>
-<script src="js/core/dom-refs.js?v=4.0"></script>
-<script src="js/core/audio.js?v=4.0"></script>
-<script src="js/core/storage-utils.js?v=4.0"></script>
-<script src="js/ui/navigation-modals.js?v=4.0"></script>
-<script src="js/features/economy.js?v=4.0"></script>
-<script src="js/features/clan.js?v=4.0"></script>
-<script src="js/ui/settings-leaderboard.js?v=4.0"></script>
-<script src="js/ui/entry.js?v=4.0"></script>
-<script src="js/game/game-core.js?v=4.0"></script>
-<script src="js/features/achievements.js?v=4.0"></script>
-<script src="js/features/stats-effects.js?v=4.0"></script>
-<script src="js/features/themes-levelup.js?v=4.0"></script>
-<script src="js/features/daily-tasks.js?v=4.0"></script>
-<script src="js/features/bg-library.js?v=4.0"></script>
-<script src="js/auth/auth-online.js?v=4.0"></script>
-<script src="js/admin/admin-panel.js?v=4.0"></script>
-<script src="js/admin/badges-scroll.js?v=4.0"></script>
-<script src="js/admin/super-admin.js?v=4.0"></script>
-<script src="js/auth/session-login-pin.js?v=4.0"></script>
-<script src="js/social/chat.js?v=4.0"></script>
-<script src="js/social/public-profile.js?v=4.0"></script>
-<script src="js/social/events-social.js?v=4.0"></script>
-<script src="js/social/announcements.js?v=4.0"></script>
-<script src="js/game/counters-patches.js?v=4.0"></script>
-<script src="js/social/feedback-chest-challenge.js?v=4.0"></script>
-<script src="js/social/clan-chat-notif.js?v=4.0"></script>
-<script src="js/boot/init.js?v=4.0"></script>
-<script src="js/features/task-counter-patches.js?v=4.0"></script>
-<script src="js/ui/ripple.js?v=4.0"></script>
+<script src="js/core/i18n.js?v=4.1"></script>
+<script src="js/core/state.js?v=4.1"></script>
+<script src="js/core/dom-refs.js?v=4.1"></script>
+<script src="js/core/audio.js?v=4.1"></script>
+<script src="js/core/storage-utils.js?v=4.1"></script>
+<script src="js/ui/navigation-modals.js?v=4.1"></script>
+<script src="js/features/economy.js?v=4.1"></script>
+<script src="js/features/clan.js?v=4.1"></script>
+<script src="js/ui/settings-leaderboard.js?v=4.1"></script>
+<script src="js/ui/entry.js?v=4.1"></script>
+<script src="js/game/game-core.js?v=4.1"></script>
+<script src="js/features/achievements.js?v=4.1"></script>
+<script src="js/features/stats-effects.js?v=4.1"></script>
+<script src="js/features/themes-levelup.js?v=4.1"></script>
+<script src="js/features/daily-tasks.js?v=4.1"></script>
+<script src="js/features/bg-library.js?v=4.1"></script>
+<script src="js/auth/auth-online.js?v=4.1"></script>
+<script src="js/admin/admin-panel.js?v=4.1"></script>
+<script src="js/admin/badges-scroll.js?v=4.1"></script>
+<script src="js/admin/super-admin.js?v=4.1"></script>
+<script src="js/auth/session-login-pin.js?v=4.1"></script>
+<script src="js/social/chat.js?v=4.1"></script>
+<script src="js/social/public-profile.js?v=4.1"></script>
+<script src="js/social/events-social.js?v=4.1"></script>
+<script src="js/social/announcements.js?v=4.1"></script>
+<script src="js/game/counters-patches.js?v=4.1"></script>
+<script src="js/social/feedback-chest-challenge.js?v=4.1"></script>
+<script src="js/social/clan-chat-notif.js?v=4.1"></script>
+<script src="js/boot/init.js?v=4.1"></script>
+<script src="js/features/task-counter-patches.js?v=4.1"></script>
+<script src="js/ui/ripple.js?v=4.1"></script>
 
 
 <!-- Başarı Detay Popup -->
@@ -2090,7 +2093,7 @@
 <!-- BİLDİRİM -->
 <div id="notifEl" class="notif-wrap"></div>
 
-<script src="js/ui/event-bindings.js?v=4.0"></script>
+<script src="js/ui/event-bindings.js?v=4.1"></script>
 
 <!-- ════════════════════════════════════════════════════
      DESKTOP SAĞ PANEL
@@ -2138,12 +2141,12 @@
 <!-- ════════════════════════════════════════════════════
      v3.1 — YENİ JS FONKSİYONLARI
      ════════════════════════════════════════════════════ -->
-<script src="js/patches/v31-features.js?v=4.0"></script>
+<script src="js/patches/v31-features.js?v=4.1"></script>
 <!-- ════════════════════════════════════════════════════
      v3.2 — CORE PATCH BLOĞU
      ════════════════════════════════════════════════════ -->
-<script src="js/patches/v32-patches.js?v=4.0"></script>
-<script src="js/boot/ready.js?v=4.0"></script>
+<script src="js/patches/v32-patches.js?v=4.1"></script>
+<script src="js/boot/ready.js?v=4.1"></script>
 
 <footer style="background:#1a1a2e;margin-top:60px;padding:60px 24px 0;font-family:'Nunito',sans-serif;">
   <div style="max-width:960px;margin:0 auto;">

@@ -23,7 +23,8 @@ document.getElementById('saveSettingsBtn').addEventListener('click', ()=>{
   saveState();
 
   /* Liderlik & UI güncelle */
-  state.score = getCurrentBoard()[state.player] || 0;
+  var _boardEntry = getCurrentBoard()[state.player];
+  state.score = typeof _boardEntry === 'object' ? (_boardEntry.score || 0) : (_boardEntry || 0);
   renderLeaderboard();
   updateMiniInfo();
   if (scoreDisplay) scoreDisplay.innerText = state.score;

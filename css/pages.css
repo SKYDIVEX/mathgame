@@ -112,6 +112,7 @@
   position: absolute;
   bottom: -32px;
   left: 20px;
+  z-index: 2;
 }
 .profile-page-avatar {
   width: 72px;

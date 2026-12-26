@@ -26,18 +26,9 @@ if ('serviceWorker' in navigator) {
   } catch(e) {}
 })();
 
-/* Zoom ve double-tap engelleyici */
+/* Zoom engelleyici (double-tap zoom CSS touch-action: manipulation ile engellenir) */
 document.addEventListener('touchstart', function(e) {
   if (e.touches.length > 1) { e.preventDefault(); }
-}, { passive: false });
-
-var lastTouch = 0;
-document.addEventListener('touchend', function(e) {
-  var now = Date.now();
-  if (now - lastTouch < 300) {
-    e.preventDefault();
-  }
-  lastTouch = now;
 }, { passive: false });
 
 /* iOS safari zoom fix */

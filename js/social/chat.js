@@ -215,10 +215,11 @@ async function loadMyRequests() {
     var statusColors = { open:'#f59e0b', resolved:'#00ff66', rejected:'#ef4444' };
     var statusLabels = { open:'&#x23F3; Açık', resolved:'&#x2705; Yanıtlandı', rejected:'&#x274C; Reddedildi' };
     el.innerHTML = result.requests.map(function(req) {
-      var typeLabel   = typeLabels[req.type] || req.type;
+      var typeLabel   = typeLabels[req.type] || escapeHtml(req.type || '');
       var statusColor = statusColors[req.status] || '#9fb3b0';
-      var statusLabel = statusLabels[req.status] || req.status;
+      var statusLabel = statusLabels[req.status] || escapeHtml(req.status || '');
       var date = req.createdAt ? new Date(req.createdAt).toLocaleDateString('tr-TR') : '';
+      var safeId = escapeHtml(req.id || '');
 
       /* Thread mesajları */
       var threadHtml = '';
@@ -232,7 +233,7 @@ async function loadMyRequests() {
           var time  = new Date(msg.ts).toLocaleTimeString('tr-TR', {hour:'2-digit',minute:'2-digit'});
           threadHtml += '<div style="display:flex;justify-content:' + align + '">' +
             '<div style="max-width:85%;padding:6px 10px;background:' + bg + ';border-radius:10px;font-size:12px;color:' + color + '">' +
-              '<span style="font-weight:700;font-size:10px;opacity:0.8">' + (isAdmin ? ((msg.role === 'moderator' ? '🛡 ' : '⚡ ') + maskAdminName(msg.name || 'Admin')) : '👤 Sen') + ' · ' + time + '</span><br>' +
+              '<span style="font-weight:700;font-size:10px;opacity:0.8">' + (isAdmin ? ((msg.role === 'moderator' ? '🛡 ' : '⚡ ') + escapeHtml(maskAdminName(msg.name || 'Admin'))) : '👤 Sen') + ' · ' + time + '</span><br>' +
               escapeHtml(msg.text) +
             '</div>' +
           '</div>';
@@ -242,8 +243,8 @@ async function loadMyRequests() {
 
       /* Yanıt kutusu */
       var replyHtml = '<div style="display:flex;gap:6px;margin-top:8px">' +
-        '<input id="reply_' + req.id + '" placeholder="Yanıt yaz..." style="flex:1;background:#060c18;border:1px solid #1a2f28;border-radius:8px;color:#e6f7ea;font-size:12px;padding:7px 10px;font-family:inherit;outline:none">' +
-        '<button onclick="sendReqReply(\`' + req.id + '\`)" style="background:#00ff66;color:#030608;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit">&#x27A4;</button>' +
+        '<input id="reply_' + safeId + '" placeholder="Yanıt yaz..." style="flex:1;background:#060c18;border:1px solid #1a2f28;border-radius:8px;color:#e6f7ea;font-size:12px;padding:7px 10px;font-family:inherit;outline:none">' +
+        '<button onclick="sendReqReply(\'' + safeId + '\')" style="background:#00ff66;color:#030608;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit">&#x27A4;</button>' +
       '</div>';
 
       return '<div style="background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);border-radius:10px;padding:10px 12px">' +
@@ -251,7 +252,7 @@ async function loadMyRequests() {
           '<span style="font-size:11px;font-weight:700;color:#e6f7ea">' + typeLabel + '</span>' +
           '<span style="font-size:11px;font-weight:700;color:' + statusColor + '">' + statusLabel + '</span>' +
         '</div>' +
-        '<div style="font-size:12px;color:var(--muted)">' + req.message + '</div>' +
+        '<div style="font-size:12px;color:var(--muted)">' + escapeHtml(req.message || '') + '</div>' +
         '<div style="font-size:10px;color:#3a4a48;margin-top:2px">' + date + '</div>' +
         threadHtml + replyHtml +
       '</div>';

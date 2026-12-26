@@ -218,7 +218,9 @@ function desktopNavTo(section) {
   var clicked = event.currentTarget;
   if (clicked) { clicked.classList.add('active'); }
 
-  if (section === 'play') {
+  if (section === 'home') {
+    if (typeof showScreen === 'function') showScreen('menu');
+  } else if (section === 'play') {
     var btn = document.getElementById('startGameBtn');
     if (btn) { btn.click(); }
   } else if (section === 'absurd') {

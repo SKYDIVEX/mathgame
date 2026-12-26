@@ -628,40 +628,7 @@ function updateDailyTasks() {
   }
 }
 
-/* Ödülü claim et — butona basınca */
-function claimDailyReward(taskId) {
-  try {
-    var tasks = getTodaysTasks();
-    var task = tasks.find(function(t) { return t.id === taskId; });
-    if (!task || !task.completed || task.rewardGiven) return;
-
-    task.rewardGiven = true;
-    saveTodaysTasks(tasks);
-
-    /* Puan ver */
-    state.score = (state.score || 0) + task.bonus;
-    var board = getCurrentBoard();
-    board[state.player] = state.score;
-    setCurrentBoard(board);
-    saveState();
-    try { pushScoreToWorker(); } catch(e) {}
-    try { updateAllScoreDisplays(); } catch(e) {}
-
-    showToast('🎁 +' + task.bonus + 'p kazandın!', '#ffd700');
-    try { spawnConfetti(25); } catch(e) {}
-
-    /* Tüm görevler tamamlandı mı kontrol et */
-    var allClaimed = tasks.every(function(t) { return !t.completed || t.rewardGiven; });
-    if (allClaimed && tasks.every(function(t) { return t.completed; })) {
-      setTimeout(function() {
-        showToast('🌟 Tüm günlük görevler tamamlandı!', '#ffd700');
-      }, 800);
-    }
-
-    renderDailyTasks(tasks);
-    renderLeaderboard();
-  } catch(e) { console.warn('claimDailyReward hata:', e); }
-}
+/* claimDailyReward js/features/economy.js içinde tanımlıdır (coin/elmas + bonus destekli). */
 
 function renderDailyTasks(tasks) {
   try {
