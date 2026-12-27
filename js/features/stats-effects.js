@@ -42,19 +42,23 @@ function renderStats() {
 /* ── OYNAMA SÜRESİ SAYACI ───────────────────────────────── */
 let sessionTimerInterval = null;
 let sessionStartedAt = null;
+let _sessionSavedSec = 0;
 
 function startSessionTimer() {
   try {
     sessionStartedAt = Date.now();
+    _sessionSavedSec = 0;
     clearInterval(sessionTimerInterval);
     sessionTimerInterval = setInterval(() => {
       try {
         if (!sessionStartedAt) return;
         const elapsed = Math.floor((Date.now() - sessionStartedAt) / 1000);
         if (!state.stats) state.stats = {};
-        // Her dakikada bir kaydet (performans)
-        if (elapsed % 60 === 0) {
-          state.stats.totalTimeSec = (state.stats.totalTimeSec || 0) + 60;
+        // Her 60 saniyede bir sadece kaydedilmemiş farkı ekle
+        if (elapsed > 0 && elapsed - _sessionSavedSec >= 60) {
+          const delta = elapsed - _sessionSavedSec;
+          state.stats.totalTimeSec = (state.stats.totalTimeSec || 0) + delta;
+          _sessionSavedSec = elapsed;
           saveState();
         }
       } catch(e) {}
@@ -68,12 +72,16 @@ function stopSessionTimer() {
   try {
     if (sessionStartedAt) {
       const elapsed = Math.floor((Date.now() - sessionStartedAt) / 1000);
+      const delta = Math.max(0, elapsed - _sessionSavedSec);
       if (!state.stats) state.stats = {};
-      state.stats.totalTimeSec = (state.stats.totalTimeSec || 0) + elapsed;
-      saveState();
+      if (delta > 0) {
+        state.stats.totalTimeSec = (state.stats.totalTimeSec || 0) + delta;
+        saveState();
+      }
     }
     clearInterval(sessionTimerInterval);
     sessionStartedAt = null;
+    _sessionSavedSec = 0;
   } catch(e) {
     console.warn('stopSessionTimer hata:', e);
   }

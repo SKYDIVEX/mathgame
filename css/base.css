@@ -54,12 +54,16 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  overflow-x: hidden;
+  max-width: 100%;
   overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
 }
