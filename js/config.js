@@ -1,7 +1,7 @@
 /* ══ MathGame · js/config.js ══ (index.html'de sırayla yüklenir) — kritik global değişkenler, en başta yüklenir */
 /* Kritik global değişkenler — en başta tanımla */
 var WORKER_URL = 'https://mathgame.enesseker2113.workers.dev';
-var APP_VERSION = 'v4.0';
+var APP_VERSION = 'v4.1';
 
 /* ── Service Worker kaydı ─────────────────────────────── */
 if ('serviceWorker' in navigator) {

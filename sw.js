@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════
-   MathGame Service Worker — v4.0 SKYDIVEX (modüler)
+   MathGame Service Worker — v4.1 SKYDIVEX (modüler)
    scope: /mathgame/
    ══════════════════════════════════════════════════════ */
 
