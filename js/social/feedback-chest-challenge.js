@@ -203,4 +203,14 @@ function exitChallenge(){
   _ch.act=false;if(_ch.tIv)clearInterval(_ch.tIv);if(_ch.qIv)clearInterval(_ch.qIv);
   var ga=document.getElementById('chlGA');if(ga)ga.style.display='none';
   document.body.style.overflow='';
+  try {
+    var gameEl = document.getElementById('gameArea');
+    var inGame = gameEl && gameEl.style.display !== 'none';
+    document.querySelectorAll('.desktop-nav-item').forEach(function(item) {
+      item.classList.remove('active');
+      var oc = item.getAttribute('onclick') || '';
+      if (inGame && oc.indexOf("'play'") !== -1) item.classList.add('active');
+      else if (!inGame && oc.indexOf("'home'") !== -1) item.classList.add('active');
+    });
+  } catch(e) {}
 }

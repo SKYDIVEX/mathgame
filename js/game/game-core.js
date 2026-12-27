@@ -168,6 +168,7 @@ function loadGameUI(){
   scoreUI.innerText=state.score;
   multiplierUI.innerText = state.level + ' × 5';
   rewardUI.innerText = Math.max(5, state.level * 5);
+  try { if (typeof updateDesktopWallet === 'function') updateDesktopWallet(); } catch(e) {}
 }
 
 /*
