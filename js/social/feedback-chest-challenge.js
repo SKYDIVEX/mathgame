@@ -12,7 +12,7 @@ var _fbCtx=null;
     var q=_lastQ||{q:(questionText?questionText.innerText:'—'),ans:(typeof correctAnswer!=='undefined'?String(correctAnswer):'—'),ua:(answerInput?answerInput.value:'')};
     _fbCtx={mode:gameMode||'math',question:q.q,userAnswer:q.ua,correctAnswer:q.ans,score:state?(state.score||0):0,level:state?(state.level||1):1};
     var info=document.getElementById('fbInfoBox');
-    if(info)info.innerHTML='<strong>Soru:</strong> '+escapeHtml(q.q)+'<br><strong>Cevabın:</strong> '+(q.ua||'—')+' | <strong>Doğru:</strong> '+q.ans;
+    if(info)info.innerHTML='<strong>Soru:</strong> '+escapeHtml(q.q)+'<br><strong>Cevabın:</strong> '+escapeHtml(String(q.ua||'—'))+' | <strong>Doğru:</strong> '+escapeHtml(String(q.ans??''));
     var ta=document.getElementById('fbText');if(ta)ta.value='';
     var fm=document.getElementById('fbModal');if(fm)fm.style.display='flex';
   });

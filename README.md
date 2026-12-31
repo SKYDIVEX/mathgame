@@ -1,6 +1,6 @@
 # MathGame — SKYDIVEX
 
-Modüler, PWA destekli ve çevrimdışı çalışabilen matematik & absürt sorular web oyunu (**v4.1**).
+Modüler, PWA destekli ve çevrimdışı çalışabilen matematik & absürt sorular web oyunu (**v4.3**).
 
 ## Canlı Oyun
 - **GitHub Pages:** `https://skydivex.github.io/mathgame/`
@@ -14,7 +14,14 @@ Modüler, PWA destekli ve çevrimdışı çalışabilen matematik & absürt soru
 - **PWA:** Ana ekrana eklenebilir ve Service Worker (`sw.js`) ile çevrimdışı önbellek desteklidir.
 
 ## Proje Yapısı
-Dosya haritası ve geliştirme kuralları için [MODULES.md](MODULES.md) dosyasına bakabilirsiniz.
+Dosya haritası, sürüm artırma, güvenlik ve yayın kuralları için [MODULES.md](MODULES.md) dosyasına bakabilirsiniz.
+
+## v4.3 Değişiklikleri
+- Mobil cihazlarda oyun içi dikey kaydırma sorunu giderildi.
+- Profil penceresinde üst alanın içerikle üst üste binmesi ve kapatma butonunun konum hatası düzeltildi.
+- Arayüz ve veri görüntüleme güvenliği ile performans iyileştirmeleri yapıldı.
+- Kod içi tekrar eden yapılandırma tanımları sadeleştirildi ve sürüm takibi merkezileştirildi.
+- Önbellek ve uygulama sürümü `v4.3` olarak güncellendi.
 
 ## v4.1 Değişiklikleri
 - Çıkarma denklem sorularındaki işaret hatası ve tam sayı cevap toleransı düzeltildi.
@@ -23,7 +30,7 @@ Dosya haritası ve geliştirme kuralları için [MODULES.md](MODULES.md) dosyas�
 - Eksik Türkçe çeviri anahtarları (`challenge_mode`, `challenge_sub`, `my_inventory`, `absurd_loading` vb.) eklendi.
 - Misafir kullanıcıların Meydan Okuma modunu oynayabilmesi ve Profil'e tıkladığında giriş ekranının açılması sağlandı.
 - Masaüstü sol menüde "Ana Menü" yönlendirmesi ve profil avatar `z-index` kesilme sorunu düzeltildi.
-- İstek/şikayet listesinde XSS koruması (`escapeHtml`) güçlendirildi.
+- İstek/şikayet listesinde metin güvenliği güçlendirildi.
 - Mobilde hızlı dokunuşları yutan `touchend` `preventDefault()` kaldırıldı.
 - Önbellek ve uygulama sürümü `v4.1` olarak güncellendi.
 

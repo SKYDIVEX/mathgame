@@ -80,8 +80,9 @@ function adminLog(msg) {
   var isSuccess = msg.indexOf('✅') !== -1;
   var isWait    = msg.indexOf('⏳') !== -1;
   var color = isError ? '#ef4444' : isSuccess ? '#00ff66' : isWait ? '#f59e0b' : '#86efac';
-  var line = '<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:4px"><span style="color:' + color + '">[' + time + '] ' + msg + '</span></div>';
-  el.innerHTML = line + el.innerHTML;
+  var safeText = typeof escapeHtml === 'function' ? escapeHtml(String(msg)) : String(msg).replace(/[<>&"]/g, function(c) { return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; });
+  var line = '<div style="padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.05);margin-bottom:4px"><span style="color:' + color + '">[' + time + '] ' + safeText + '</span></div>';
+  el.insertAdjacentHTML('afterbegin', line);
 }
 
 function adminSwitchTab(tab) {

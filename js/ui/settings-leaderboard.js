@@ -65,7 +65,7 @@ function renderLeaderboard(){
   });
 
   var filterLabel = _localLbOpsFilter === 'all' ? 'Tüm Modlar' : opsLabel([..._localLbOpsFilter]);
-  var header = '<div style="font-size:11px;font-weight:700;letter-spacing:.5px;color:#a855f7;margin-bottom:6px">📊 ' + filterLabel + '</div>';
+  var header = '<div style="font-size:11px;font-weight:700;letter-spacing:.5px;color:#a855f7;margin-bottom:6px">📊 ' + (typeof escapeHtml === 'function' ? escapeHtml(filterLabel) : filterLabel) + '</div>';
 
   if (entries.length === 0) {
     leaderboardEl.innerHTML = header + '<i style="color:var(--muted)">Henüz kimse yok</i>';

@@ -54,17 +54,16 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   font-size: 16px;
-  overflow-x: hidden;
-  max-width: 100%;
+  overscroll-behavior-y: contain;
 }
 body {
   font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
-  overflow-x: hidden;
-  max-width: 100%;
-  overscroll-behavior: none;
+  min-height: 100dvh;
+  overflow-x: clip;
+  overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -105,7 +104,7 @@ button, [role="button"], .btn, .play-card, .admin-btn,
   /* TRANSFORM ASLA YOK */
 }
 /* Ripple için şart: position:relative + overflow:hidden */
-button:not([style*="position"]):not(.lock-input-wrap button) {
+button:not([style*="position"]):not(.lock-input-wrap button):not(.pm-close-btn) {
   position: relative;
   overflow: hidden;
 }

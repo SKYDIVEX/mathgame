@@ -544,9 +544,7 @@ function getLocalFallbackQuestions() {
 let absurdFetching = false;
 let absurdSessionUsed = new Set();
 
-// 🔗 Cloudflare Worker URL — deploy ettikten sonra buraya yapıştır
-// Örnek: 'https://mathgame-absurd.senin-adin.workers.dev'
-var WORKER_URL = 'https://mathgame.enesseker2113.workers.dev';
+// WORKER_URL js/config.js içinde tanımlıdır
 
 async function fetchAbsurdBatch(){
   if(absurdFetching) return;

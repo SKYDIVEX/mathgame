@@ -1,7 +1,7 @@
 /* ══ MathGame · js/patches/v32-patches.js ══ (index.html'de sırayla yüklenir) */
 /* ── v3.2 Cache & localStorage temizliği ────────────── */
 (function v32Init() {
-  var CURRENT_VERSION = 'v3.2';
+  var CURRENT_VERSION = (typeof APP_VERSION !== 'undefined') ? APP_VERSION : 'v4.3';
   var storedVersion   = localStorage.getItem('mathgame_version');
   if (storedVersion !== CURRENT_VERSION) {
     /* Eski cache anahtarlarını temizle */
@@ -24,22 +24,7 @@
 document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
 
 /* ── Overscroll / pull-to-refresh engeli ────────────── */
-/* Sadece scroll edilebilir eleman yoksa engelle — normal kaydırmayı KORU */
-document.addEventListener('touchmove', function(e) {
-  /* Dokunulan veya üst elementlerden biri scroll edilebiliyorsa izin ver */
-  var el = e.target;
-  while (el && el !== document.body) {
-    var style = window.getComputedStyle(el);
-    var overflow = style.overflowY;
-    var isScrollable = (overflow === 'auto' || overflow === 'scroll');
-    if (isScrollable && el.scrollHeight > el.clientHeight) { return; }
-    el = el.parentElement;
-  }
-  /* Body'nin kendisi scroll edilebiliyorsa izin ver */
-  if (document.scrollingElement && document.scrollingElement.scrollHeight > window.innerHeight) { return; }
-  /* Gerçekten scroll edilecek yer yoksa engelle (pull-to-refresh) */
-  if (e.touches.length === 1) { e.preventDefault(); }
-}, { passive: false });
+/* CSS overscroll-behavior-y: contain ile native olarak yönetilir; touchmove preventDefault mobilde dikey kaydırmayı kilitlerdi */
 
 /* ── Geri tuşu (Android PWA) ────────────────────────── */
 var _backPressCount = 0;
